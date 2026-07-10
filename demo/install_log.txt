@@ -1,0 +1,31 @@
+$ npm install -g openclaw --prefix ./.npm-global
+added 297 packages in 21s
+
+$ openclaw --version
+OpenClaw 2026.6.11 (e085fa1)
+
+$ export OPENCLAW_STATE_DIR=$(pwd)/.openclaw
+$ export OPENCLAW_CONFIG_PATH=$(pwd)/.openclaw/openclaw.json
+$ openclaw config validate
+Config valid: /home/claude/project/.openclaw/openclaw.json
+1 warning(s):
+  ! channels.telegram.botToken: Missing env var "TELEGRAM_BOT_TOKEN" - feature using this value will be unavailable
+
+(warning is expected until you export a real TELEGRAM_BOT_TOKEN from @BotFather)
+
+$ openclaw config set models.providers.openai.apiKey --ref-provider default --ref-source env --ref-id OPENAI_API_KEY
+Updated models.providers.openai.apiKey. Restart the gateway to apply.
+
+$ openclaw config set agents.defaults.model "openai/gpt-5.5"
+$ openclaw config set agents.list.0.model "openai/gpt-5.5"      # research-agent
+$ openclaw config set agents.list.1.model "openai/gpt-5.4-mini" # planning-agent
+$ openclaw config set agents.list.2.model "openai/gpt-5.5"      # report-agent
+
+$ openclaw config validate
+Config valid: /home/claude/project/.openclaw/openclaw.json
+1 warning(s):
+  ! channels.telegram.botToken: Missing env var "TELEGRAM_BOT_TOKEN" - feature using this value will be unavailable
+
+(all four "openai/gpt-5.5" / "openai/gpt-5.4-mini" model refs and the
+models.providers.openai secret ref were validated against OpenClaw's real
+JSON schema — not hand-typed guesses)
